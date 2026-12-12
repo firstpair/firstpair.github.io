@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pmblogd: a podcast for your Ghost blog</title>
+<meta name="description" content="pmblogd runs beside a Ghost blog and turns its narrated posts into a podcast feed. The server companion of Fotovox.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<h1>pmblogd</h1>
+<p class="lead">The server companion of Fotovox. It runs beside your Ghost blog and turns the posts you narrate into a podcast.</p>
+
+<p><a class="button" href="https://github.com/firstpair/firstpair.github.io/releases/download/pmblogd-0.2.0/pmblogd_0.2.0_amd64.deb">Download for Debian and Ubuntu (.deb)</a><br>
+<a class="button" href="https://github.com/firstpair/firstpair.github.io/releases/download/pmblogd-0.2.0/pmblogd-0.2.0-1.x86_64.rpm">Download for Fedora, RHEL and openSUSE (.rpm)</a><br>
+<span class="note">Free, MIT licence. Version 0.2.0. Linux on x86-64 with systemd; no other dependencies.</span></p>
+
+<h2>What it does</h2>
+<ul>
+<li>Serves a podcast feed at <code>/podcast/feed.xml</code>: every published post that has the podcast tag and a narration is an episode, with its photo as the cover.</li>
+<li>Lets Fotovox post a note or a podcast episode to Substack without keeping your Substack session on the phone. Substack has no public interface for this, so this part is best effort and off unless you set it up.</li>
+<li>Optionally transcribes narrations with whisper.cpp and makes a video of a post with ffmpeg.</li>
+<li>Only reads your blog, with a Ghost Admin key you give it. Nothing is sent to us.</li>
+</ul>
+
+<h2>Where to run it</h2>
+<p>On the server that runs your own Ghost, behind the same web server. With hosted Ghost it needs a small server of its own and an address you route to it.</p>
+
+<h2>Install</h2>
+<ol>
+<li>Install the package: <code>sudo apt install ./pmblogd_0.2.0_amd64.deb</code>, <code>sudo dnf install ./pmblogd-0.2.0-1.x86_64.rpm</code> or <code>sudo zypper install ./pmblogd-0.2.0-1.x86_64.rpm</code>. Fedora and openSUSE will say the package is not signed.</li>
+<li>In Ghost, under Settings › Integrations, add a custom integration and copy its Admin API key.</li>
+<li>Fill in <code>/etc/pmblog/pmblogd.env</code>: your blog's address, that key, a token of your own for the phones, and how the show is called.</li>
+<li>Start it: <code>sudo systemctl enable --now pmblogd</code></li>
+<li>Send <code>/podcast/</code> on your blog's address to <code>127.0.0.1:2370</code> in your web server. nginx: <code>location /podcast/ { proxy_pass http://127.0.0.1:2370; client_max_body_size 300m; proxy_read_timeout 900s; }</code></li>
+<li>Check <code>https://your.blog/podcast/health</code>, then enter the blog's address and your token in Fotovox under Settings › Podcast service.</li>
+</ol>
+<p>The <a href="https://firstpair.press/fotovox-manual/">Fotovox manual</a> describes narrating a post and publishing an episode.</p>
+
+<h2>Verify the download</h2>
+<p class="note">SHA-256<br><code>e71f791897705bbce23df22dea482c614c0df7c92f6650178830ae8e13a008bb</code> .deb<br><code>3af77e1718d2485d51a2bcfb5ee153a477d222cf88f4b2cf1c70f863519d86d7</code> .rpm</p>
+
+<footer>
+<a href="https://firstpair.press/">First Pair Press</a> · <a href="../fotosync/">FotoSync for Mac</a> · <a href="https://firstpair.press/fotovox-privacy-policy/">Privacy</a> · <a href="mailto:info@firstpair.press">info@firstpair.press</a>
+</footer>
+</main>
+</body>
+</html>
